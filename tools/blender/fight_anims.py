@@ -260,8 +260,8 @@ if SHEETS:
         if act.name in ("walk", "idle", "jumpscare"):
             continue
         arm.animation_data.action = act; f0, f1 = act.frame_range
-        for i in range(6):
-            scene.frame_set(int(round(f0 + (f1 - f0) * i / 5)))
+        for i in range(12):
+            scene.frame_set(int(round(f0 + (f1 - f0) * i / 11)))
             scene.render.filepath = os.path.join(SHEETS, f"{NAME}__{act.name}__{i}.png"); bpy.ops.render.render(write_still=True)
 
 arm.animation_data.action = bpy.data.actions["idle"]; scene.frame_set(1)

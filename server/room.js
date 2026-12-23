@@ -14,6 +14,7 @@ const MAX_QUEUE = 24;       // most commands allowed to wait (0.4 s)
 const BURST = 15;           // most steps one player can run at once
 const STARVE = 0.25;        // after this long with no input, the body carries on without it
 let nextId = 1;
+const isFighter = (c) => typeof c === 'string' && Object.hasOwn(CHARACTERS, c);
 
 /** One match. Time only moves through tick(), so tests and the balance tool can run it at any speed. */
 export class Room {
@@ -30,9 +31,10 @@ export class Room {
     if (!brain && this.players.size >= MAX_PLAYERS) this.dropBot();
     if (this.players.size >= MAX_PLAYERS) return null;
     const id = nextId++;
+    char = isFighter(char) ? char : 'isaac';
     const e = {
-      id, name: cleanName(name), char: CHARACTERS[char] ? char : 'isaac', nextChar: null, send, brain,
-      p: createPlayer(id, CHARACTERS[char] ? char : 'isaac'), queue: [], lastSeq: 0, tokens: BURST, idle: 0, viewTime: 0,
+      id, name: cleanName(name), char, nextChar: null, send, brain,
+      p: createPlayer(id, char), queue: [], lastSeq: 0, tokens: BURST, idle: 0, viewTime: 0,
       history: new History(), actSeq: 0, struck: new Set(), kos: 0, deaths: 0, lastHit: null, respawnAt: 0,
     };
     e.emit = (p, type, data) => this.onStep(e, type, data);
@@ -78,7 +80,7 @@ export class Room {
   }
   setChar(id, char) {
     const e = this.players.get(id);
-    if (e && Object.hasOwn(CHARACTERS, char)) e.nextChar = char === e.char ? null : char;
+    if (e && isFighter(char)) e.nextChar = char === e.char ? null : char;
   }
 
   spawn(e) {

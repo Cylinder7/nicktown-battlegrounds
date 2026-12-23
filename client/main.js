@@ -68,7 +68,7 @@ const net = new Net({
 function start({ mode, code }) { menu.note('Joining…'); net.connect({ mode, code, name: settings.name, char: settings.char, bots: 3 }); }
 function enter() {
   if (!world) { world = buildWorld({ low: coarse }); fx = new Effects(world.scene); }
-  playing = true; document.body.classList.add('playing'); $('menu').hidden = true; $('game').hidden = false; menu.note(''); input.clear(); input.active = true; input.lock(); setTouch(coarse);
+  playing = true; document.body.classList.add('playing'); $('menu').hidden = true; $('game').hidden = false; menu.note(''); input.clear(); input.active = true; setTouch(coarse); input.lock();
 }
 function leave() {
   net.close(); playing = false; me = 0; pred = null; room = null; roster = new Map(); phase = 'fight'; input.active = false; input.clear(); if (document.pointerLockElement) document.exitPointerLock();
@@ -218,6 +218,12 @@ function frame(now) {
     hud.tag(o.id, info.name, s ? s[0] : 0, s ? s[1] : 0, Math.min(1, o.hp / CHARACTERS[info.char].hp), !!clear);
   }
   hud.endTags();
+  const hero = phase === 'over' && fighters.get(winner)?.f;
+  if (hero && hero.root.visible) { // the winner gets the closing shot
+    const r = hero.root.position, a = hero.root.rotation.y + Math.sin(now / 2600) * 0.35, side = w > 900 ? 1.1 : 0, c2 = cam.cam, d = Math.max(1.2, rayBoxes(solid, r.x, r.y + 1.4, r.z, Math.sin(a), 0.08, Math.cos(a), 4, 0.2));
+    c2.position.set(r.x + Math.sin(a) * d, r.y + 1.4 + d * 0.08, r.z + Math.cos(a) * d); c2.lookAt(r.x - Math.cos(a) * side, r.y + 1.15, r.z + Math.sin(a) * side); hero.model.visible = true;
+  }
+  $('hint').hidden = input.isTouch || input.locked || input.noLock || dlg.open || phase === 'over';
   for (const [id, e] of fighters) if (!seen.has(id)) { e.f?.dispose(); fighters.delete(id); }
   fx.setBalls(net.balls()); fx.update(dt); hud.moveNums(dt, project); world.update(now / 1000, pred?.shown ?? { x: 0, z: 0 });
   hud.board(input.scores || phase === 'over', [...roster.values()], me, phase === 'over' ? winner : 0, Math.max(0, Math.ceil(phaseEnds - net.serverNow)));
@@ -226,7 +232,7 @@ function frame(now) {
 }
 
 // ------------------------------------------------------------------ the pause menu
-const choose = (id) => { save({ char: id }); menu.pick(id); net.send({ t: 'char', char: id }); markDead(id); markPause(id); play('tick'); };
+const choose = (id) => { save({ char: id }); menu.pick(id); net.send({ t: 'char', char: id }); if (net.join) net.join.char = id; markDead(id); markPause(id); play('tick'); };
 const markDead = picks($('deadPicks'), choose), markPause = picks($('pausePicks'), choose), dlg = $('pause');
 function openMenu() {
   if (dlg.open) return;

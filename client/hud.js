@@ -53,7 +53,7 @@ export class Hud {
     set($('score'), 'text', mine ? `You ${mine.kos}${lead ? `   ${lead.name} ${lead.kos}` : ''}   First to ${KOS_TO_WIN}` : '');
   }
   board(show, list, me, over, left) {
-    const b = $('board'); set(b, 'show', show); if (!show) { this.bk = ''; return; }
+    const b = $('board'); set(b, 'show', show); b.classList.toggle('over', !!over); if (!show) { this.bk = ''; return; }
     const rows = [...list].sort((a, z) => z.kos - a.kos || a.deaths - z.deaths), w = over && list.find((p) => p.id === over);
     const key = JSON.stringify([rows, over, left]); if (key === this.bk) return; this.bk = key;
     const cell = (t, x) => el(t, { textContent: x });

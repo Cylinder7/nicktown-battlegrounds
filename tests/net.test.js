@@ -81,3 +81,15 @@ test('junk, huge messages and dropped connections hurt nobody else', async () =>
     assert.equal((await fetch(`http://127.0.0.1:${s.port}/..%2fpackage.json`)).status, 404);
   } finally { await s.close(); }
 });
+test('made-up fighter names never reach the game', () => {
+  for (const bad of ['__proto__', 'constructor', ['isaac'], {}, null, 7, 'nobody']) {
+    const room = new Room({ rnd: () => 0.5 }); const e = room.add({ name: 'a', char: bad, send() {} });
+    assert.equal(e.char, 'isaac', String(bad)); room.setChar(e.id, bad); assert.equal(e.nextChar, null, String(bad)); assert.ok(e.p.hp > 0);
+  }
+});
+test('eight bots play a whole match, and it ends with a winner', () => {
+  let s = 9; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  const room = new Room({ mode: 'practice', rnd }); room.add({ name: 'host', char: 'luke', send() {} }); room.setBots(7);
+  while (room.phase === 'fight' && room.time < 900) { room.tick(DT); for (const e of room.players.values()) assert.ok(Number.isFinite(e.p.x + e.p.y + e.p.z + e.p.hp + e.p.ult)); }
+  assert.equal(room.phase, 'over'); assert.ok(room.players.get(room.winner).kos >= 10); assert.ok(room.time > 40, 'took ' + room.time);
+});

@@ -76,7 +76,7 @@ export class Fighter {
     this.root.visible = false;
   }
   headAt(v = new Vector3()) { return this.head.getWorldPosition(v); }
-  hit(color = '#ffffff', k = 0.75) { this.flash.value = k; this.flashColor.value.set(color); this.freeze = 0.055; }
+  hit(color = '#ffffff', k = 0.55) { this.flash.value = k; this.flashColor.value.set(color); this.freeze = 0.055; }
 
   /** s: { x,y,z,face,vx,vy,vz,act,actT,stun,dead,ground,block,dash,invis,inv,win }. Returns the id of a move that just started. */
   update(dt, s, mine) {

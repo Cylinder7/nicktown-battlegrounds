@@ -36,7 +36,7 @@ export class Input {
     try {
       const r = this.canvas.requestPointerLock?.();
       if (!this.canvas.requestPointerLock) this.noLock = true;
-      r?.catch?.((e) => { if (e?.name === 'NotSupportedError' || e?.name === 'SecurityError') this.noLock = true; });
+      r?.catch?.((e) => { if (e?.name === 'NotSupportedError') this.noLock = true; /* otherwise the next click tries again */ });
     } catch { this.noLock = true; }
   }
   look(dx, dy, k) {
