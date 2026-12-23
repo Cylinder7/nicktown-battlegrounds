@@ -85,3 +85,4 @@ dialog[open], #pGame, #pRoom { display: grid; gap: .8rem; } #pRoom { gap: .3rem;
 }
 @media (max-height: 470px) { #cMoves, #cTitle { display: none; } #play { gap: .4rem; } #play label { display: none; } button.main { padding: .55em; } }
 @media (prefers-reduced-motion: reduce) { #billing.swap { animation: none; } }
+@media (max-width: 560px) { .touch #score { left: auto; right: .8rem; transform: none; font-size: .82rem; } .touch #feed { top: 6.4rem; } }

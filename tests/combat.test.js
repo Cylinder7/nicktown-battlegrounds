@@ -136,3 +136,6 @@ test('ultimate charges from dealing and taking damage', () => {
 test('Weave only catches hits from in front', () => {
   const { es: [a, v], run, press } = setup(['valentino', 0, 0], ['luke', 0, -1.5, 0]); press(a, BTN.S1); press(v, BTN.ATTACK); run(0.3); assert.ok(lost(a) > 0);
 });
+test('Sprint Slash goes straight through Weave', () => {
+  const { es: [a, v], run, press } = setup(['valentino', 0, 0], ['isaac', 0, 3, Math.PI]); press(a, BTN.S1); press(v, BTN.S1); run(0.4); near(lost(a), 11);
+});

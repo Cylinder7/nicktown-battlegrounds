@@ -43,7 +43,7 @@ const net = new Net({
     history.replaceState(null, '', m.mode === 'private' ? `?room=${m.code}` : location.pathname);
     if (!playing) enter();
     hud.toast(m.mode === 'practice' ? 'Practice' : m.mode === 'private' ? `Room ${m.code}` : 'Fight!');
-    if (m.mode === 'private') setTimeout(() => room === m && hud.feed('Press Esc for the room link and bots'), 600);
+    if (m.mode === 'private') setTimeout(() => room === m && hud.feed(input.isTouch ? 'Tap Menu for the room link and bots' : 'Press Esc for the room link and bots'), 600);
   },
   roster(m) {
     const old = roster; roster = new Map(m.p.map((p) => [p.id, p]));

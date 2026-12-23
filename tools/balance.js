@@ -13,7 +13,7 @@ const map = { boxes: [{ x0: -200, x1: 200, y0: -1, y1: 0, z0: -200, z1: 200 },
 
 /** One best-of-one duel. Returns 1 if the first character wins, 0 if the second, 0.5 for a draw. */
 export function duel(c1, c2, seed) {
-  let s = seed * 7919 + 13; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647;
+  let s = (Math.imul(seed ^ 0x5bd1e995, 0x9e3779b1) >>> 1) % 2147483646 + 1; const rnd = () => (s = (s * 48271) % 2147483647) / 2147483647;
   for (let i = 0; i < 5; i++) rnd();
   const room = new Room({ map, spawns: [[0, 0, 0]], rnd, respawnTime: 1e9 });
   const es = [c1, c2].map((char, i) => {
@@ -28,7 +28,7 @@ export function duel(c1, c2, seed) {
 
 if (isMainThread) {
   if (process.argv[1]?.endsWith('balance.js')) {
-    const N = Number(process.argv[2]) || 200, ids = CHARACTER_IDS, jobs = [];
+    const N = Number(process.argv[2]) || 800, ids = CHARACTER_IDS, jobs = [];
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) jobs.push([ids[i], ids[j]]);
     const wins = Object.fromEntries(ids.map((i) => [i, {}]));
     const n = Math.max(1, Math.min(6, os.cpus().length - 2));

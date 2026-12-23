@@ -2,7 +2,7 @@
 
 An online multiplayer 3D arena fighter that runs in the browser. You pick one of the seven Nicktown characters, each with their own perks. Isaac is the best one. It's hosted on Render, and the code goes to https://github.com/Cylinder7/nicktown-battlegrounds.
 
-**Status:** waiting for your OK. Nothing is built yet.
+**Status:** built. The numbers below are the final ones, after balancing.
 
 ---
 
@@ -53,15 +53,15 @@ This gets built and tuned first, before any fighting.
 
 | Character | Health | Speed | Perk | Special 1 | Special 2 |
 |---|---|---|---|---|---|
-| **Isaac** | 115 | **8.6** | Does 10% more damage and **heals 15% of the damage he deals** | **Sprint Slash:** dashes through people, 14 damage | **Behind You:** teleports behind the person you're aiming at, 12 damage and a stun |
-| Luke | **140** | 6.8 | Gets knocked back half as far | **Ground Pound:** hits everyone around him, 16 | **Charge:** can't be interrupted, 14 and a big knockback |
-| Abe | 100 | 7.7 | Kicks do 35% more damage | **Soccer Shot:** fast ball, 14 | **Slide Tackle:** knocks people down, 12 |
-| Nick | 105 | 7.2 | Reaches 0.6 m further | **Ball Throw:** bouncing ball, 13 | **Slam Dunk:** leaps and slams down, 18 |
-| Valentino | 90 | 8.1 | Dash recharges in 0.7 s (everyone else: 1.5 s) | **Weave:** dodges a hit and strikes back for 16 | **Soda Spray:** 16 over time, and slows people |
-| Elliot | 110 | 7.2 | Heals 2 health per second | **Violin Blast:** ring that pushes everyone away, 12 | **Bow Frenzy:** 6 fast hits, 21 total |
-| Dele | 95 | 7.7 | Nearly invisible for 0.8 s after a dash | **Blink:** instantly moves 8 m | **Glitch:** stuns people in front of him for 1.1 s, 8 |
+| **Isaac** | 90 | **8.6** | Does 10% more damage and **heals 15% of the damage he deals** | **Sprint Slash:** dashes through people, 10 damage. Weave can't stop it | **Behind You:** teleports behind the person you're aiming at, 8 damage and a stun |
+| Luke | **165** | 6.8 | Gets knocked back half as far | **Ground Pound:** hits everyone around him, 16 | **Charge:** can't be interrupted, 14 and a big knockback |
+| Abe | 95 | 7.7 | Kicks do 35% more damage | **Soccer Shot:** fast ball, 14 | **Slide Tackle:** knocks people down, 12 |
+| Nick | 108 | 7.2 | Reaches 0.6 m further | **Ball Throw:** bouncing football, 13 | **Slam Dunk:** leaps and slams down, 18 |
+| Valentino | 127 | 8.1 | Dash recharges in 0.7 s (everyone else: 1.5 s) | **Weave:** dodges a hit from the front and strikes back for 16 | **Soda Spray:** 20 over time, and slows people |
+| Elliot | 122 | 7.2 | Heals 2 health per second | **Violin Blast:** ring that pushes everyone away, 12 | **Bow Frenzy:** 6 fast hits, 21 total |
+| Dele | 124 | 7.7 | Nearly invisible for 0.8 s after a dash | **Blink:** instantly moves 8 m | **Glitch:** stuns people in front of him for 1.1 s, 12 |
 
-**Making Isaac the best:** he's the fastest, hits the hardest, heals from hitting and has the second-most health. I'll check it by running hundreds of computer-controlled 1v1 fights. The goal is for Isaac to win **60–70%** against every other character, so he's clearly the best without being unbeatable. The other six should each win 40–60% against one another.
+**Making Isaac the best:** he's the fastest, does more damage and heals from hitting. At the first draft's numbers he won about 90% of fights, so his health and specials came down. I'll check it by running hundreds of computer-controlled 1v1 fights. The goal is for Isaac to win **60–70%** against every other character, so he's clearly the best without being unbeatable. The other six should each win 40–60% against one another.
 
 **Luke has no hat.** His 3D model already has the curly hair. Only an old picture in the zip still shows the hat, and I won't use it.
 
@@ -102,7 +102,11 @@ The zip already covers walking, standing, the jumpscares and seven special moves
 
 ## Not included
 
-Accounts, saved stats, teams, voice or text chat, controller support, music, extra maps, and computer-controlled opponents. I'll make simple bots for testing anyway, so **practice bots would be a cheap add-on if you want them.**
+Accounts, saved stats, teams, voice or text chat, controller support, music and extra maps.
+
+## Practice bots
+
+Practice puts you against 1 to 7 bots. Bots also fill the public match until four people are fighting, and private rooms can add them from the Esc menu.
 
 ## Good to know
 
@@ -150,40 +154,40 @@ render.yaml  package.json  README.md
 
 ## Steps
 
-### [ ] 1. Project and movement rules
+### [x] 1. Project and movement rules
 - **Makes:** the project, `shared/constants.js`, `map.js` and `movement.js` with `createPlayer(id, character)` and `stepPlayer(player, command, world)`. A command is `{seq, mx, mz, yaw, pitch, buttons, viewTime}`.
 - **Tests:** reaches full speed within 0.12 s; stops within 0.12 s; full jump is 1.7–1.9 m and a tap is lower; late and early jumps count; a dash covers 4 m (±0.3); slides along walls; climbs a 0.5 m step but not a 1 m wall; never passes through a wall, even dashing; the same commands always give the same result.
 
-### [ ] 2. Online movement you can play
+### [x] 2. Online movement you can play
 - **Makes:** server, rooms, instant movement with corrections, smooth movement for other players, the camera, and keyboard and mouse. Plain grey arena, existing models.
 - **Tests:** with fake 150 ms lag and 5% lost messages, your position matches the server within 1 cm after you stop; sending commands too fast doesn't make you faster; a frozen tab doesn't break the room.
 - **Then:** I play it in a real browser with fake lag and tune the feel before moving on.
 
-### [ ] 3. Fight animations in Blender
+### [x] 3. Fight animations in Blender
 - **Makes:** `tools/blender/fight_anims.py`, which adds the 25 new moves and exports the seven `.glb` files, plus GIF previews.
 - **Tests:** every character has every move it needs; looping moves join up; feet stay above the floor; each file is under 1.5 MB; Luke has no hat.
 
-### [ ] 4. Punches, blocking and KOs
+### [x] 4. Punches, blocking and KOs
 - **Makes:** `moves.js`, `combat.js` and `history.js`: the combo, block and guard break, stuns, knockback, KOs, respawns and score.
 - **Tests:** exact combo damage; blocking works from the front and not from behind; a dash avoids hits; with 150 ms lag, a hit on your screen counts; KO credit goes to the last person who hit them within 8 s.
 
-### [ ] 5. Perks, specials and ultimates
+### [x] 5. Perks, specials and ultimates
 - **Makes:** all 7 perks, 14 specials and 7 jumpscare ultimates.
 - **Tests:** one for every perk and special using the numbers in the table above; teleports never land inside a wall; the ultimate needs a full charge and hits one person.
 
-### [ ] 6. Balance: Isaac the best
-- **Makes:** `tools/bots.js` and `tools/balance.js`, which plays 200 fights for every pairing.
+### [x] 6. Balance: Isaac the best
+- **Makes:** `tools/bots.js` and `tools/balance.js`, which plays 800 fights for every pairing.
 - **Passes when:** Isaac wins 60–70% against each character and the others stay within 40–60% of each other. If numbers in the table have to change, I'll update it here and tell you.
 
-### [ ] 7. Arena, effects and sound
+### [x] 7. Arena, effects and sound
 - **Makes:** the real Nicktown map, lighting, hit effects, the full-screen jumpscare, and sounds.
 - **Checks:** screenshots from every corner; what you see matches what you bump into; 60 fps on this computer with 8 fighters.
 
-### [ ] 8. Menus, fight display and phones
+### [x] 8. Menus, fight display and phones
 - **Makes:** character select, private room links, fight display, scoreboard, results screen, touch controls, settings (mouse speed, volume, shake).
 - **Checks:** a full match from menu to results on computer and phone screen sizes; menus work by keyboard.
 
-### [ ] 9. Ready for Render
+### [x] 9. Ready for Render
 - **Makes:** `render.yaml`, a health check, a README with how to play and how to deploy.
 - **Checks:** a clean copy installs, builds and starts the way Render does it; 8 bots play a full match without errors; memory stays under Render's free limit of 512 MB.
 - **Then:** a final review of all the code, fixes, and the last push.

@@ -1,6 +1,7 @@
 // Every attack as data. Times are seconds from the start of the move.
 // hits: { t, t1?, range, arc (degrees, 360 = all round), dmg, kb, up, stun, kind: hit|stun|down }
 //   t1 makes the hit stay active from t to t1, hitting each person once.
+// pierce: Valentino's Weave can't catch it.
 // lunge: { t0, t1, speed } pushes the attacker forward.
 export const MOVES = {
   p1: { anim: 'punch_l', dur: 0.36, chain: 0.27, scale: 0.55, upper: true, lunge: { t0: 0, t1: 0.12, speed: 4 },
@@ -12,7 +13,7 @@ export const MOVES = {
   p4: { anim: 'kick_finish', dur: 0.62, scale: 0.2, kick: true, lunge: { t0: 0.04, t1: 0.22, speed: 6 },
     hits: [{ t: 0.22, range: 2.5, arc: 110, dmg: 8, kb: 11, up: 5, stun: 0.8, kind: 'down' }] },
 
-  isaac1: { anim: 'slash', dur: 0.5, cd: 6, scale: 0, ghost: true, lunge: { t0: 0.06, t1: 0.4, speed: 18 },
+  isaac1: { anim: 'slash', dur: 0.5, pierce: true, cd: 6, scale: 0, ghost: true, lunge: { t0: 0.06, t1: 0.4, speed: 18 },
     hits: [{ t: 0.06, t1: 0.42, range: 1.7, arc: 360, dmg: 10, kb: 4, up: 3, stun: 0.5 }] },
   isaac2: { anim: 'ambush', dur: 0.65, cd: 11, scale: 0.1, behind: { t: 0.1, range: 14 },
     hits: [{ t: 0.28, range: 2.5, arc: 150, dmg: 8, kb: 1, up: 0, stun: 0.5, kind: 'stun' }] },
