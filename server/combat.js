@@ -49,7 +49,7 @@ function applyHit(room, { a, e, h, once, move, sx, sz }) {
   const toSrc = Math.atan2(sx - p.x, sz - p.z);
 
   const counter = p.act && MOVES[p.act].counter;
-  if (counter && !h.scare && p.actT >= counter.t0 && p.actT <= counter.t1) {
+  if (counter && !h.scare && Math.abs(angleDiff(toSrc, p.face)) < 100 * RAD && p.actT >= counter.t0 && p.actT <= counter.t1) {
     p.yaw = toSrc; startMove(p, 'valentino1b'); e.actSeq++;
     room.event('counter', { id: e.id });
     return;

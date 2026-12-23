@@ -40,7 +40,7 @@ if (isMainThread) {
       next();
     }
   }
-} else {
+} else if (workerData?.N) {
   parentPort.on('message', ([a, b]) => {
     let t = 0;
     for (let i = 0; i < workerData.N; i++) t += i % 2 ? duel(a, b, i + 1) : 1 - duel(b, a, i + 1); // swap sides

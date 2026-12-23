@@ -43,7 +43,7 @@ test('KO credit goes to the last person who hit them within 8 s', () => {
   for (const [wait, kos] of [[1, 1], [9, 0]]) {
     const { es: [a, b], run, press } = setup(['dele', 0, 0], ['luke', 0, 1.5]);
     press(a, BTN.ATTACK); run(wait); b.p.hp = 0; run(0.05); assert.equal(a.kos, kos); assert.equal(b.deaths, 1); assert.ok(b.p.dead);
-    run(3.1); assert.ok(!b.p.dead); assert.equal(b.p.hp, 140);
+    run(3.1); assert.ok(!b.p.dead); assert.equal(b.p.hp, CHARACTERS.luke.hp);
   }
 });
 test('two people can KO each other at the same moment', () => {
@@ -87,9 +87,9 @@ test('Dele turns nearly invisible after a dash, until he attacks', () => {
 // ---- specials: [character, button, distance, damage, seconds]
 const S = { isaac: 1.1 };
 for (const [c, b, d, dmg, secs, extra] of [
-  ['isaac', 'S1', 3, 14], ['isaac', 'S2', 9, 12, 0.5, 'stun'], ['luke', 'S1', 3.5, 16, 0.6, 'down'], ['luke', 'S2', 5, 14, 1, 'down'],
+  ['isaac', 'S1', 3, 10], ['isaac', 'S2', 9, 8, 0.5, 'stun'], ['luke', 'S1', 3.5, 16, 0.6, 'down'], ['luke', 'S2', 5, 14, 1, 'down'],
   ['abe', 'S1', 10, 14, 1.2], ['abe', 'S2', 4, 12, 0.7, 'down'], ['nick', 'S1', 9, 13, 1.2], ['nick', 'S2', 5, 18, 1.1, 'down'],
-  ['valentino', 'S2', 4, 16, 1], ['elliot', 'S1', 5, 12, 0.6], ['elliot', 'S2', 1.8, 21, 1.3], ['dele', 'S2', 4, 8, 0.5, 'stun'],
+  ['valentino', 'S2', 4, 20, 1], ['elliot', 'S1', 5, 12, 0.6], ['elliot', 'S2', 1.8, 21, 1.3], ['dele', 'S2', 4, 12, 0.5, 'stun'],
 ]) {
   test(`${c} ${b} does ${dmg}`, () => {
     const { es: [a, v], run, press, log } = setup([c, 0, 0], ['luke', 0, d]); a.keys.buttons = 0; press(a, BTN[b]); run(secs ?? 0.8);
@@ -132,4 +132,7 @@ test('a well-timed dash avoids the ultimate', () => {
 });
 test('ultimate charges from dealing and taking damage', () => {
   const { es: [a, v], run, press } = setup(['dele', 0, 0], ['luke', 0, 1.5]); press(a, BTN.ATTACK); run(0.15); near(a.p.ult, 4); near(v.p.ult, 2);
+});
+test('Weave only catches hits from in front', () => {
+  const { es: [a, v], run, press } = setup(['valentino', 0, 0], ['luke', 0, -1.5, 0]); press(a, BTN.S1); press(v, BTN.ATTACK); run(0.3); assert.ok(lost(a) > 0);
 });

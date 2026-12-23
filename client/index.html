@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Nicktown Battlegrounds</title>
+<meta name="description" content="Pick a Nicktown fighter and battle your friends online, right in the browser.">
+<meta name="theme-color" content="#1b2340">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2340'/%3E%3Cpath d='M8 25V7h5l7 11V7h5v18h-5L13 14v11z' fill='%23ffb547'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="billing" aria-hidden="true"></div>
+<canvas id="view" tabindex="-1"></canvas>
+
+<main id="menu">
+  <h1>Nicktown Battlegrounds</h1>
+  <section id="card" aria-live="polite">
+    <h2 id="cName"></h2>
+    <p id="cTitle"></p>
+    <dl id="cStats"></dl>
+    <p id="cPerk"></p>
+    <ul id="cMoves"></ul>
+  </section>
+  <form id="play" autocomplete="off">
+    <label for="name">Your name</label>
+    <input id="name" maxlength="16" placeholder="Player" spellcheck="false">
+    <button type="submit" id="bPlay" class="main">Play online</button>
+    <div class="row"><button type="button" id="bPrivate">Private room</button><button type="button" id="bPractice">Practice with bots</button></div>
+    <p id="note" role="status"></p>
+    <button type="button" id="bSettings" class="quiet">Settings and controls</button>
+  </form>
+  <div id="roster" role="radiogroup" aria-label="Choose your fighter"></div>
+</main>
+
+<div id="game" hidden>
+  <div id="tags"></div>
+  <div id="nums"></div>
+  <div id="cross"></div>
+  <button id="score" aria-label="Show scoreboard"></button>
+  <ol id="feed" aria-live="off"></ol>
+  <div id="toast" role="status"></div>
+  <div id="bars">
+    <div id="hp"><i></i><b></b><span></span></div>
+    <div id="guard"><i></i></div>
+    <div id="skills"></div>
+  </div>
+  <div id="dead" hidden><p id="deadBy"></p><p id="deadIn"></p><p>Switch fighter</p><div class="picks" id="deadPicks"></div></div>
+  <div id="board" hidden></div>
+  <div id="touch" hidden>
+    <div class="stick"><i></i></div>
+    <button data-btn="ATTACK" class="atk">Punch</button><button data-btn="JUMP" class="jmp">Jump</button><button data-btn="DASH" class="dsh">Dash</button>
+    <button data-btn="BLOCK" class="blk">Block</button><button data-btn="S1" class="s1">1</button><button data-btn="S2" class="s2">2</button><button data-btn="ULT" class="ult">Ult</button>
+    <button id="tMenu" type="button">Menu</button>
+  </div>
+  <div id="scareFx"></div>
+</div>
+
+<dialog id="pause">
+  <h2 id="pTitle">Paused</h2>
+  <div id="pGame">
+    <button type="button" id="pBack" class="main">Back to the fight</button>
+    <div id="pRoom"><label for="link">Room link</label><div class="row"><input id="link" readonly><button type="button" id="bCopy">Copy link</button></div></div>
+    <div id="pBots"><span id="botLabel">Bots</span><div class="stepper"><button type="button" id="botLess" aria-label="Remove a bot">−</button><output id="botN" aria-labelledby="botLabel">0</output><button type="button" id="botMore" aria-label="Add a bot">+</button></div></div>
+    <p>Switch fighter (from your next life)</p><div class="picks" id="pausePicks"></div>
+  </div>
+  <div class="fields">
+    <label for="sens">Look speed</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05">
+    <label for="vol">Volume</label><input id="vol" type="range" min="0" max="1" step="0.05">
+    <label for="shake">Screen shake</label><input id="shake" type="checkbox">
+  </div>
+  <details id="help"><summary>Controls</summary>
+    <dl class="keys">
+      <dt>W A S D</dt><dd>Move</dd><dt>Space</dt><dd>Jump, and again in the air</dd><dt>Left click</dt><dd>Punch (hold for the combo)</dd><dt>Right click or F</dt><dd>Block</dd>
+      <dt>Q or Shift</dt><dd>Dash. Attacks miss you while you dash</dd><dt>E and R</dt><dd>Special moves</dd><dt>G</dt><dd>Jumpscare, once it’s charged</dd><dt>Tab</dt><dd>Scoreboard</dd><dt>Esc</dt><dd>This menu</dd>
+    </dl>
+  </details>
+  <div class="row"><button type="button" id="pClose">Done</button><button type="button" id="pLeave">Leave match</button></div>
+</dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
