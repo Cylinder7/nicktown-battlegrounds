@@ -1,6 +1,6 @@
 export const CHARACTERS = {
   isaac: {
-    name: 'Isaac', title: 'The Creep', hp: 90, speed: 8.6, power: 1.1, lifesteal: 0.15, height: 1.89, color: '#6d8dff',
+    name: 'Isaac', title: 'The Shadow', hp: 90, speed: 8.6, power: 1.1, lifesteal: 0.15, height: 1.89, color: '#6d8dff',
     perk: 'Does 10% more damage and heals 15% of what he deals',
     s1: ['Sprint Slash', 'Dash straight through people'], s2: ['Behind You', 'Teleport behind who you’re aiming at'],
   },

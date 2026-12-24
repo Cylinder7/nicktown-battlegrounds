@@ -97,12 +97,12 @@ The zip already covers walking, standing, the jumpscares and seven special moves
 
 - **Menus:** like a poster for a local fight night, using the town's own colours: night blue `#1B2340`, street-lamp amber `#FFB547`, diner teal `#2FB8A6`, brick red `#C8443A` and pale white `#E8EDF7`. Big slab lettering for names, plain readable text for everything else.
 - **In a fight:** health and ultimate at the bottom, special-move recharge timers next to them, score at the top, KO messages in the corner.
-- **Hits you can feel:** sparks, a tiny freeze on impact, camera shake and damage numbers. A setting turns the shake off.
+- **Hits you can feel:** sparks, a tiny freeze on impact, camera shake and damage numbers. Settings turn the shake, flashes and blur off.
 - **Sounds:** made in code (punches, dashes, violin, jumpscare screams), so there are no music or licensing problems.
 
 ## Not included
 
-Accounts, saved stats, teams, voice or text chat, controller support, music and extra maps.
+Accounts, saved stats, teams, voice or text chat, controller support, in-game music and extra maps.
 
 ## Practice bots
 
@@ -138,8 +138,9 @@ server/      index.js (web + connections)  lobby.js (rooms)  room.js (one match)
              combat.js (hits, blocks, KOs)  projectiles.js  history.js (lag-fair hits)
 client/      index.html  main.js  net.js  prediction.js  input.js  touch.js  camera.js
              world.js  fighter.js (model + animation)  effects.js  sound.js  hud.js  menu.js  style.css
+             show.js (what each move looks like)  particles.js  surfaces.js  post.js (glow, blur, flashes)
              public/models/<name>.glb
-tools/       blender/fight_anims.py  bots.js  balance.js
+tools/       blender/fight_anims.py  bots.js  balance.js  trailer/ (films the trailer)
 tests/       one test file per shared and server file
 render.yaml  package.json  README.md
 ```
@@ -191,6 +192,10 @@ render.yaml  package.json  README.md
 - **Makes:** `render.yaml`, a health check, a README with how to play and how to deploy.
 - **Checks:** a clean copy installs, builds and starts the way Render does it; 8 bots play a full match without errors; memory stays under Render's free limit of 512 MB.
 - **Then:** a final review of all the code, fixes, and the last push.
+
+### [ ] 10. Bigger effects and a trailer
+- **Makes:** new effects for every move, plus a one-minute trailer filmed in the game, with a real recorded song.
+- **Checks:** every move has an effect; 60 fps with 8 fighters; joining a match doesn't freeze the first time; effects work on phones.
 
 ## Things likely to go wrong, and where they get tested
 

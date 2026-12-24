@@ -69,12 +69,14 @@ export class Fighter {
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uRim; uniform float uFlash; uniform vec3 uFlashC;')
           .replace('#include <opaque_fragment>', 'float rimK = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 2.5);\noutgoingLight += uRim * rimK * 0.5 + diffuseColor.rgb * 0.16;\noutgoingLight = mix(outgoingLight, uFlashC, uFlash);\n#include <opaque_fragment>');
       };
-      this.mat = m;
+      this.mat = m; this.skin = o;
     });
     this.head = this.model.getObjectByName('Head'); this.ball = this.model.getObjectByName('Ball');
     this.phase = Math.random() * 10; this.loco = 0; this.freeze = 0; this.ballGone = 0; this.lastAct = null; this.lastActT = 0; this.stunT = 0; this.up_t = 0; this.airT = 0; this.deadT = 0; this.landT = 1; this.alpha = 1;
     this.root.visible = false;
   }
+  /** Where a bone is right now, moved `along` metres down its own length. */
+  bone(name, along = 0, v = new Vector3()) { const b = (this.bones ??= {})[name] ??= this.model.getObjectByName(name); if (!b) return null; b.updateWorldMatrix(true, false); return v.set(0, along, 0).applyMatrix4(b.matrixWorld); }
   headAt(v = new Vector3()) { return this.head.getWorldPosition(v); }
   hit(color = '#ffffff', k = 0.55) { this.flash.value = k; this.flashColor.value.set(color); this.freeze = 0.055; }
 
